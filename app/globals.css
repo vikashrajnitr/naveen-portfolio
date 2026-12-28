@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #faf8f3;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2efe6;
+  --color-border: #e4ded0;
+  --color-fg: #1c2321;
+  --color-muted: #56615d;
+  --color-accent: #0f766e;
+  --color-accent-2: #b45309;
+  --color-ink: #0b3b37;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Faint dotted backdrop, like lab-notebook paper */
+.bg-dots {
+  background-image: radial-gradient(rgb(15 118 110 / 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Scroll reveal (progressively enhanced: content is visible without JS) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
