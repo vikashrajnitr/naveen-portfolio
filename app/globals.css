@@ -98,9 +98,14 @@ body {
   transform: none;
 }
 
+/* Plot lines that draw themselves once their .reveal parent is visible */
+.js .draw-path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .is-visible .draw-path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s ease-out 0.3s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .draw-path { stroke-dashoffset: 0; transition: none; }
   .ion, .pulse-glow, .float { animation: none; }
   .ion { opacity: 1; }
 }

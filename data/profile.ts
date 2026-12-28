@@ -39,6 +39,20 @@ export const about = [
   "I am currently pursuing doctoral research as a Global Korea Scholarship (GKS-R&D) PhD Research Scholar at Jeju National University, Republic of Korea.",
 ];
 
+export const vision =
+  "Batteries for a clean-energy future must be built from materials that are abundant, affordable and sustainable. My goal is to turn waste into high-performance electrodes and to make sodium-ion and solid-state storage a practical reality.";
+
+// Newest first. `tag` controls the colour of the badge.
+export const news: { date: string; tag: "Milestone" | "Publication" | "Award" | "Event"; text: string }[] = [
+  { date: "2026", tag: "Award", text: "Selected for the Global Korea Scholarship (GKS-R&D), a fully funded Korean Government Scholarship for doctoral research." },
+  { date: "2026", tag: "Milestone", text: "Joined the Nanomaterials & System Lab (NMSL), Jeju National University, Republic of Korea, as a PhD Research Scholar." },
+  { date: "2026", tag: "Publication", text: "Book chapter on solid-state batteries published by Springer Nature." },
+  { date: "2026", tag: "Publication", text: "Manuscript on bio-waste-derived hard carbon anodes for sodium-ion batteries submitted to Energy Storage Materials." },
+  { date: "2025", tag: "Publication", text: "Review on next-generation high-voltage Li-ion cathodes published in Advanced Sustainable Systems (Wiley)." },
+  { date: "2025", tag: "Milestone", text: "Completed M.Sc. in Material Chemistry & EVT at IIT Bhilai, with a thesis on hard carbon anodes for Na-ion batteries." },
+  { date: "2025", tag: "Event", text: "Attended \u201cPowering the Future – Batteries & Supercapacitors\u201d at IIT Hyderabad." },
+];
+
 export const interests = [
   { title: "Sodium-Ion Batteries", detail: "Low-cost, earth-abundant alternatives to lithium" },
   { title: "Lithium-Ion Batteries", detail: "High-voltage cathodes and electrode design" },

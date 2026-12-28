@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowRight,
   Atom,
   Award,
@@ -18,13 +19,17 @@ import {
   Mic,
   Monitor,
   Newspaper,
+  Quote,
   Sparkles,
   TestTube,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { about, awards, events, interests, languages, profile, skills, timeline } from "@/data/profile";
-import { OWNER_AUTHOR, publications, type Publication } from "@/lib/content";
+import { about, awards, events, interests, languages, news, profile, skills, timeline, vision } from "@/data/profile";
+import { citation, doiUrl, OWNER_AUTHOR, publications, type Publication } from "@/lib/content";
+import { CiteButton } from "./CiteButton";
+import { EchemPlots } from "./EchemPlots";
+import { PubArt } from "./PubArt";
 import { Section, Tag } from "./Section";
 
 const interestIcons: Record<string, LucideIcon> = {
@@ -81,6 +86,56 @@ export function About() {
         </aside>
       </div>
     </Section>
+  );
+}
+
+const newsStyle: Record<(typeof news)[number]["tag"], string> = {
+  Award: "bg-amber text-deep",
+  Milestone: "bg-accent text-white",
+  Publication: "bg-ink text-amber-200",
+  Event: "bg-surface-2 text-fg/80 ring-1 ring-border",
+};
+
+export function News() {
+  return (
+    <Section id="news" kicker="News & updates" title="Recent highlights" tinted>
+      <ol className="reveal divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+        {news.map((n, i) => (
+          <li key={n.text} className="flex flex-col gap-2 p-5 transition hover:bg-accent/[0.03] sm:flex-row sm:items-start sm:gap-5 md:px-7">
+            <div className="flex shrink-0 items-center gap-3 sm:w-48">
+              <span className="font-serif text-lg font-semibold text-ink">{n.date}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${newsStyle[n.tag]}`}>{n.tag}</span>
+              {i === 0 && (
+                <span className="relative flex size-2" aria-label="latest">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-amber" />
+                </span>
+              )}
+            </div>
+            <p className="leading-relaxed text-fg/85">{n.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+export function Vision() {
+  return (
+    <section aria-label="Research vision" className="relative overflow-hidden bg-bg">
+      <div className="mx-auto max-w-4xl px-5 py-20 text-center md:py-24">
+        <div className="reveal">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber/15 text-accent-2">
+            <Quote className="size-5" aria-hidden />
+          </span>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent">Research vision</p>
+          <blockquote className="mt-5 font-serif text-2xl font-medium leading-snug text-ink md:text-3xl md:leading-snug">
+            &ldquo;{vision}&rdquo;
+          </blockquote>
+          <p className="mt-6 text-sm font-medium text-muted">— {profile.name}</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -257,6 +312,7 @@ export function Publications() {
       intro="Peer-reviewed work on lithium-ion cathodes and solid-state batteries, with sodium-ion research under review."
       tinted
     >
+      <PubStats />
       <ol className="space-y-5">
         {publications.map((pub) => {
           const style = pubStyle[pub.type];
@@ -266,13 +322,15 @@ export function Publications() {
               className="reveal group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 pl-8 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-ink/5 md:p-7 md:pl-9"
             >
               <span className={`absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b ${style.bar}`} aria-hidden />
-              <div className="flex gap-5">
-                <span className="hidden size-12 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-accent group-hover:text-white sm:flex">
-                  <style.icon className="size-5" aria-hidden />
-                </span>
+              <div className="flex flex-col gap-5 sm:flex-row">
+                <div className="h-28 w-full shrink-0 overflow-hidden rounded-xl shadow-md shadow-ink/10 ring-1 ring-ink/10 transition duration-300 group-hover:scale-[1.03] sm:h-30 sm:w-40">
+                  <PubArt art={pub.art} />
+                </div>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">{pub.type}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
+                      <style.icon className="size-3" aria-hidden /> {pub.type}
+                    </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         pub.status === "Published" ? "bg-emerald-100 text-emerald-800" : "bg-amber/20 text-accent-2"
@@ -289,18 +347,26 @@ export function Publications() {
                     </p>
                   )}
                   <p className="mt-1 text-sm text-fg/85">
+                    {pub.type === "Book Chapter" && "In "}
                     <em>{pub.venue}</em>
+                    {pub.publisher ? ` · ${pub.publisher}` : ""}
                     {pub.details ? `, ${pub.details}` : ""}
                   </p>
-                  {pub.link && (
-                    <a
-                      href={pub.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent transition hover:bg-accent hover:text-white"
-                    >
-                      Find on Google Scholar <ExternalLink className="size-3.5" aria-hidden />
-                    </a>
+                  {pub.doi ? (
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <a
+                        href={doiUrl(pub.doi)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:bg-ink"
+                      >
+                        Read paper <ExternalLink className="size-3.5" aria-hidden />
+                      </a>
+                      <CiteButton text={citation(pub)} />
+                      <span className="font-mono text-xs text-muted">DOI: {pub.doi}</span>
+                    </div>
+                  ) : (
+                    <p className="mt-4 text-sm italic text-muted">Details will be shared after publication.</p>
                   )}
                 </div>
               </div>
@@ -320,9 +386,47 @@ export function Publications() {
   );
 }
 
+function PubStats() {
+  const published = publications.filter((p) => p.status === "Published").length;
+  const publishers = [...new Set(publications.map((p) => p.publisher).filter(Boolean))];
+  const stats = [
+    { value: publications.length, label: "Publications" },
+    { value: published, label: "Peer-reviewed" },
+    { value: publications.length - published, label: "Under review" },
+    { value: publishers.length, label: publishers.join(" · ") },
+  ];
+  return (
+    <div className="reveal mb-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-border ring-1 ring-border md:grid-cols-5">
+      {stats.map((s) => (
+        <div key={s.label} className="bg-surface p-5">
+          <p className="font-serif text-3xl font-semibold text-ink">{s.value}</p>
+          <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted">{s.label}</p>
+        </div>
+      ))}
+      <a
+        href={profile.links.scholar}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group col-span-2 flex flex-col justify-center bg-ink p-5 text-cream transition hover:bg-deep md:col-span-1"
+      >
+        <span className="text-sm font-semibold text-amber">Live citations</span>
+        <span className="mt-1 inline-flex items-center gap-1 text-xs text-cream/70">
+          on Google Scholar <ArrowRight className="size-3 transition group-hover:translate-x-0.5" aria-hidden />
+        </span>
+      </a>
+    </div>
+  );
+}
+
 export function Skills() {
   return (
     <Section id="skills" kicker="Technical skills" title="Lab techniques & tools">
+      <div className="reveal mb-6 rounded-2xl border border-border bg-surface p-5 md:p-6">
+        <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent">
+          <Activity className="size-4" aria-hidden /> How battery materials are tested
+        </p>
+        <EchemPlots />
+      </div>
       <div className="grid gap-5 md:grid-cols-2">
         {skills.map((s, i) => {
           const Icon = skillIcons[s.group] ?? FlaskConical;
