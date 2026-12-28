@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { About, Experience, Publications, Recognition, Research, Skills } from "@/components/Sections";
+import { About, Experience, Publications, Recognition, Research, Skills, Spotlight } from "@/components/Sections";
 import { Contact } from "@/components/Contact";
 import { profile } from "@/data/profile";
 
@@ -26,6 +26,7 @@ export default function Home() {
       <Hero />
       <About />
       <Research />
+      <Spotlight />
       <Experience />
       <Publications />
       <Skills />

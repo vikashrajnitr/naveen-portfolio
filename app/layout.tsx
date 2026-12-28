@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#faf8f3" };
+export const viewport: Viewport = { themeColor: "#062824" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -41,7 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         <main id="main" className="flex-1">
           {children}
         </main>
