@@ -11,7 +11,7 @@ export const profile = {
   tagline:
     "Designing sustainable, high-performance electrode materials for next-generation sodium-ion, lithium-ion and solid-state batteries.",
   emails: ["naveenkhzb@gmail.com", "naveenk@iitbhilai.ac.in"],
-  siteUrl: "https://naveenkumar.vercel.app",
+  siteUrl: "https://naveenkumar-research.vercel.app",
   links: {
     scholar: "https://scholar.google.com/citations?user=Df2G8NAAAAAJ",
     linkedin: "https://www.linkedin.com/in/naveen-kumar-6b1969311",
