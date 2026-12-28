@@ -13,7 +13,7 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 
 const title = `${profile.name} | Battery Materials Researcher`;
 const description =
-  "Naveen Kumar, GKS-R&D PhD Research Scholar at Jeju National University (NMSL). Research on hard carbon anodes, sodium-ion, lithium-ion and solid-state batteries. M.Sc., IIT Bhilai.";
+  "Naveen Kumar, Global Korea Scholarship (GKS-R&D) PhD Research Scholar at Jeju National University (NMSL). Research on hard carbon anodes, sodium-ion, lithium-ion and solid-state batteries. M.Sc., IIT Bhilai.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Naveen Kumar", "Battery Materials", "Sodium-Ion Batteries", "Hard Carbon", "Solid-State Batteries",
-    "Lithium-Ion Batteries", "Electrochemistry", "Jeju National University", "IIT Bhilai", "GKS-R&D",
+    "Lithium-Ion Batteries", "Electrochemistry", "Jeju National University", "IIT Bhilai", "GKS-R&D", "Global Korea Scholarship",
   ],
   authors: [{ name: profile.name, url: profile.siteUrl }],
   openGraph: { type: "profile", url: profile.siteUrl, title, description, siteName: profile.name },

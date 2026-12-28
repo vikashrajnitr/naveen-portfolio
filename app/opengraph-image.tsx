@@ -21,7 +21,7 @@ export default async function Image() {
         }}
       >
         <div style={{ fontSize: 28, color: "#b45309", display: "flex", fontFamily: "sans-serif", letterSpacing: 3 }}>
-          GKS-R&D PHD RESEARCH SCHOLAR
+          GLOBAL KOREA SCHOLARSHIP (GKS-R&D) · PHD SCHOLAR
         </div>
         <div style={{ fontSize: 100, fontWeight: 700, marginTop: 18, display: "flex" }}>Naveen Kumar</div>
         <div style={{ fontSize: 42, color: "#0f766e", marginTop: 10, display: "flex", fontFamily: "sans-serif" }}>

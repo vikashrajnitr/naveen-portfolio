@@ -3,7 +3,9 @@
 export const profile = {
   name: "Naveen Kumar",
   title: "Battery Materials Researcher",
-  position: "GKS-R&D PhD Research Scholar",
+  position: "Global Korea Scholarship (GKS-R&D) PhD Research Scholar",
+  scholarship: "Global Korea Scholarship",
+  scholarshipShort: "GKS-R&D",
   lab: "Nanomaterials & System Lab (NMSL)",
   department: "Major of Mechatronics Engineering, Faculty of Applied Energy System",
   university: "Jeju National University",
@@ -26,7 +28,7 @@ export const profile = {
 export const highlights = [
   { value: "Springer Nature", label: "Book chapter on solid-state batteries (2026)" },
   { value: "Adv. Sustain. Syst.", label: "Review on high-voltage Li-ion cathodes (2025)" },
-  { value: "GKS-R&D", label: "Global Korea Scholarship, 2026" },
+  { value: "Global Korea Scholar", label: "GKS-R&D, Korean Government Scholarship (2026)" },
   { value: "IIT Bhilai", label: "M.Sc. Material Chemistry & EVT" },
 ];
 
@@ -34,7 +36,7 @@ export const about = [
   "I am a chemistry researcher specializing in advanced functional materials and electrochemical energy storage. I completed my Master of Science in Chemistry at the Indian Institute of Technology (IIT) Bhilai, India.",
   "My research focuses on sustainable, high-performance electrode materials for next-generation rechargeable batteries: sodium-ion, lithium-ion and solid-state energy storage systems.",
   "For my master's thesis, I developed biomass-derived hard carbon anodes for sodium-ion batteries, working across material synthesis, structural characterization, electrode fabrication and electrochemical performance evaluation.",
-  "I am currently pursuing doctoral research as a GKS-R&D PhD Research Scholar at Jeju National University, Republic of Korea.",
+  "I am currently pursuing doctoral research as a Global Korea Scholarship (GKS-R&D) PhD Research Scholar at Jeju National University, Republic of Korea.",
 ];
 
 export const interests = [
@@ -61,7 +63,7 @@ export type TimelineItem = {
 export const timeline: TimelineItem[] = [
   {
     period: "2026 — Present",
-    title: "GKS-R&D PhD Research Scholar",
+    title: "PhD Research Scholar · Global Korea Scholarship (GKS-R&D)",
     org: "Nanomaterials & System Lab (NMSL), Jeju National University",
     place: "Major of Mechatronics Engineering, Faculty of Applied Energy System · Jeju 63243, Republic of Korea",
     description:

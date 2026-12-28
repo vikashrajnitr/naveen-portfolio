@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileText, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Award, FileText, Mail, MapPin } from "lucide-react";
 import { highlights, profile } from "@/data/profile";
 import { BatteryCell } from "./BatteryCell";
 import { IonBackground } from "./IonBackground";
@@ -15,9 +15,12 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-32 md:pt-40 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <p className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium text-cream/90">
-            <span className="pulse-glow size-1.5 rounded-full bg-amber" aria-hidden />
-            {profile.position}
+          <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-amber/50 bg-amber/15 px-4 py-1.5 text-sm font-medium text-amber-100 shadow-lg shadow-amber/10 backdrop-blur">
+            <Award className="size-4 text-amber" aria-hidden />
+            <span className="font-semibold text-amber-200">{profile.scholarship}</span>
+            <span className="text-amber-200/70">({profile.scholarshipShort})</span>
+            <span className="hidden text-cream/40 sm:inline" aria-hidden>·</span>
+            <span className="text-cream/90">PhD Research Scholar</span>
           </p>
           <h1 className="text-gradient mt-6 font-serif text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl">
             {profile.name}
